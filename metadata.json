@@ -1,0 +1,6 @@
+{
+  "name": "Marks Tracker",
+  "description": "Chrome extension package, dark mode demo, and static download website for Marks Tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #12151f;
+    color: #eef0f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #12151f;
+    color: #eef0f7;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Dark-only extension popup demo styles */
+.mt-preview {
+  --mt-bg: #12151f;
+  --mt-card: #1b2030;
+  --mt-tile-bg: #151926;
+  --mt-line: #2c3348;
+  --mt-text: #eef0f7;
+  --mt-muted: #9aa5c2;
+  --mt-accent: #7aa2ff;
+  --mt-pass: #56d39b;
+  --mt-pass-bg: rgba(86, 211, 155, 0.12);
+  --mt-pass-shine: rgba(86, 211, 155, 0.35);
+  --mt-pass-glow: rgba(86, 211, 155, 0.55);
+  --mt-fail: #ff8e8e;
+  --mt-fail-bg: rgba(255, 142, 142, 0.12);
+  background: var(--mt-bg);
+  color: var(--mt-text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mt-result-pass {
+  position: relative;
+  overflow: hidden;
+  background: var(--mt-pass-bg);
+  color: var(--mt-pass);
+  animation: mt-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both, mt-glow 1.8s ease-in-out 0.6s 3;
+}
+
+.mt-result-pass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 30%, var(--mt-pass-shine), transparent 70%);
+  animation: mt-shine 1.8s ease-in-out 0.5s 3;
+}
+
+.mt-result-fail {
+  background: var(--mt-fail-bg);
+  color: var(--mt-fail);
+}
+
+.mt-caret::after {
+  content: "|";
+  animation: mt-blink 0.8s steps(1) infinite;
+}
+
+@keyframes mt-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes mt-glow {
+  50% { box-shadow: 0 0 14px var(--mt-pass-glow); }
+}
+
+@keyframes mt-shine {
+  to { transform: translateX(100%); }
+}
+
+@keyframes mt-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-result-pass, .mt-result-pass::after { animation: none; }
+  .mt-caret::after { content: none; }
+}

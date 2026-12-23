@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Marks Tracker v3.0.0</title>
+    <meta
+      name="description"
+      content="Saves a summary of your quiz results locally in your browser whenever you open them."
+    />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <p class="eyebrow">Chrome Extension · Version 3.0.0</p>
+        <h1>Marks Tracker</h1>
+        <p class="lead">
+          Saves a summary of your quiz results locally in your browser whenever you open them.
+        </p>
+        <div class="actions">
+          <a class="btn-primary" href="Marks-Tracker.zip" download>Download ZIP</a>
+        </div>
+        <p class="meta-line">Desktop Chrome 111 or later · Stored locally in your browser</p>
+      </header>
+
+      <section class="card" aria-labelledby="features-heading">
+        <h2 id="features-heading">Features</h2>
+        <ul class="feature-list">
+          <li>
+            <strong>Marks, pass mark, and percentage per test</strong>
+            <span>Shows your score, required pass mark, and percentage for each completed quiz you open.</span>
+          </li>
+          <li>
+            <strong>Pass/fail banner</strong>
+            <span>Displays a clear Passed or Not passed banner directly on every result card.</span>
+          </li>
+          <li>
+            <strong>Delete</strong>
+            <span>Remove individual quiz summaries with a two-click confirmation button.</span>
+          </li>
+          <li>
+            <strong>Rescan</strong>
+            <span>Reloads the active quiz result page so the latest summary can be saved again.</span>
+          </li>
+          <li>
+            <strong>Clear all</strong>
+            <span>Wipes all saved results from local browser storage whenever you want to start fresh or switch accounts.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="install-heading">
+        <h2 id="install-heading">Install steps</h2>
+        <ol class="steps">
+          <li>Download the ZIP using the <strong>Download ZIP</strong> button above.</li>
+          <li>Extract it to a permanent folder on your computer.</li>
+          <li>
+            Open <code class="copyable">chrome://extensions</code> in your Chrome address bar (copy and paste it as text).
+          </li>
+          <li>Turn on <strong>Developer mode</strong> in the top-right corner.</li>
+          <li>Click <strong>"Load unpacked"</strong>.</li>
+          <li>
+            Choose the <code>marks-tracker</code> folder that contains <code>manifest.json</code>.
+          </li>
+          <li>Refresh the quiz site and open a completed quiz to save its result.</li>
+        </ol>
+      </section>
+
+      <section class="grid-two">
+        <div class="card">
+          <h2>Update steps</h2>
+          <p>
+            Replace the existing <code>marks-tracker</code> folder with the newly extracted files, then open <code class="copyable">chrome://extensions</code> and click the reload icon on the extension card.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Requirements</h2>
+          <p>Desktop Chrome 111 or later. Mobile browsers are not supported.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Hidden results</h2>
+        <p>Results that the quiz site marks as hidden are shown too. Treat those scores as unofficial and check your institution's rules before using this.</p>
+      </section>
+
+      <section class="card" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">Privacy</h2>
+        <p>
+          Results, including name, email and registration number, are stored only in the user's browser. The extension does not send them anywhere.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <p>Not affiliated with or endorsed by any quiz platform.</p>
+      </footer>
+    </main>
+  </body>
+</html>

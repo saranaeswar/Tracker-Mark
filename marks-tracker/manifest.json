@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Marks Tracker",
+  "version": "3.0.0",
+  "description": "Saves your quiz results on this device when you open them.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Marks Tracker",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
+  "content_scripts": [
+    { "matches": ["https://topbrains.com/*", "https://*.topbrains.com/*"],
+      "js": ["content.js"], "run_at": "document_start", "all_frames": true },
+    { "matches": ["https://topbrains.com/*", "https://*.topbrains.com/*"],
+      "js": ["page-hook.js"], "run_at": "document_start", "all_frames": true, "world": "MAIN" }
+  ]
+}
